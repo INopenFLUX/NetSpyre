@@ -95,10 +95,13 @@ void print_link_info_helper(struct nlmsghdr *nlh) {
     // 4. Loop through the raw byte payload attribute by attribute
     while (RTA_OK(rta, rta_len)) {
         switch (rta->rta_type) {
-            case IFLA_IFNAME:
-                snprintf(ifname, sizeof(ifname), "%s", (char *)RTA_DATA(rta));
+            case IFLA_IFNAME:{
+                int len = RTA_PAYLOAD(rta); // Get actual length of the name
+                if(len > 0){
+                    snprintf(ifname, sizeof(ifname), "%.*s" , len , (char *)RTA_DATA(rta));//either stops at null terminator or after len bytes
+                }
                 break;
-                
+            }
             case IFLA_MTU:
                 mtu = *(uint32_t *)RTA_DATA(rta);
                 break;
