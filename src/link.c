@@ -103,9 +103,10 @@ void print_link_info_helper(struct nlmsghdr *nlh) {
                 break;
             }
             case IFLA_MTU:
-                mtu = *(uint32_t *)RTA_DATA(rta);
+                if(RTA_PAYLOAD(rta) >= sizeof(uint32_t)) { // Ensure we have enough data for MTU
+                    mtu = *(uint32_t *)RTA_DATA(rta);
+                }
                 break;
-                
             case IFLA_ADDRESS:{
                 int mac_len = RTA_PAYLOAD(rta); // Get actual length of the address
                 if (mac_len == 6) { // Standard Ethernet MAC
