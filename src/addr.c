@@ -62,19 +62,20 @@ void print_addr_info_helper(struct nlmsghdr *nlh) {
     struct rtattr *ifa_attr_ptr = IFA_RTA(ifm);
     int ifa_attr_len = IFA_PAYLOAD(nlh);
 
-    char ip_str[INET6_ADDRSTRLEN] = "";
+    char ipv4_str[INET_ADDRSTRLEN] = "";
+    char ipv6_str[INET6_ADDRSTRLEN] = "";
     int has_addr = 0;
 
     while (RTA_OK(ifa_attr_ptr, ifa_attr_len)) {
         if (ifa_attr_ptr->rta_type == IFA_LOCAL || ifa_attr_ptr->rta_type == IFA_ADDRESS) {
             if (ifm->ifa_family == AF_INET) {
                 struct in_addr *addr = (struct in_addr *)RTA_DATA(ifa_attr_ptr);
-                if (inet_ntop(AF_INET, addr, ip_str, sizeof(ip_str)) != NULL) {
+                if (inet_ntop(AF_INET, addr, ipv4_str, sizeof(ipv4_str)) != NULL) {
                     has_addr = 1;
                 }
             } else if (ifm->ifa_family == AF_INET6) {
                 struct in6_addr *addr6 = (struct in6_addr *)RTA_DATA(ifa_attr_ptr);
-                if (inet_ntop(AF_INET6, addr6, ip_str, sizeof(ip_str)) != NULL) {
+                if (inet_ntop(AF_INET6, addr6, ipv6_str, sizeof(ipv6_str)) != NULL) {
                     has_addr = 1;
                 }
             }
@@ -91,7 +92,7 @@ void print_addr_info_helper(struct nlmsghdr *nlh) {
         
         if (ifm->ifa_family == AF_INET) {
             printf("    Family:     IPv4 (INET)\n");
-            printf("    Address:    %s/%d\n", ip_str, ifm->ifa_prefixlen);
+            printf("    Address:    %s/%d\n", ipv4_str, ifm->ifa_prefixlen);
             
             uint32_t mask = (ifm->ifa_prefixlen == 0) ? 0 : (~0U << (32 - ifm->ifa_prefixlen));
             struct in_addr mask_addr;
@@ -101,7 +102,7 @@ void print_addr_info_helper(struct nlmsghdr *nlh) {
             printf("    Netmask:    %s\n", mask_str);
         } else if (ifm->ifa_family == AF_INET6) {
             printf("    Family:     IPv6 (INET6)\n");
-            printf("    Address:    %s/%d\n", ip_str, ifm->ifa_prefixlen);
+            printf("    Address:    %s/%d\n", ipv6_str, ifm->ifa_prefixlen);
         }
         
         const char *scope_str = "unknown";
