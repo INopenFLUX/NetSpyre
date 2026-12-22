@@ -96,30 +96,30 @@ void print_link_info_helper(struct nlmsghdr *nlh) {
     while (RTA_OK(rta, rta_len)) {
         switch (rta->rta_type) {
             case IFLA_IFNAME:{
-                int len = RTA_PAYLOAD(rta); // Get actual length of the name
-                if(len > 0){
-                    snprintf(ifname, sizeof(ifname), "%.*s" , len , (char *)RTA_DATA(rta));//either stops at null terminator or after len bytes
+                    int len = RTA_PAYLOAD(rta); // Get actual length of the name
+                    if(len > 0){
+                        snprintf(ifname, sizeof(ifname), "%.*s" , len , (char *)RTA_DATA(rta));//either stops at null terminator or after len bytes
+                    }
                 }
-                break;
-            }
+            break;
             case IFLA_MTU:
                 if(RTA_PAYLOAD(rta) >= sizeof(uint32_t)) { // Ensure we have enough data for MTU
                     mtu = *(uint32_t *)RTA_DATA(rta);
                 }
-                break;
+            break;
             case IFLA_ADDRESS:{
-                int mac_len = RTA_PAYLOAD(rta); // Get actual length of the address
-                if (mac_len == 6) { // Standard Ethernet MAC
-                    memcpy(mac, RTA_DATA(rta), 6);
-                    has_mac = 1;
+                    int mac_len = RTA_PAYLOAD(rta); // Get actual length of the address
+                    if (mac_len == 6) { // Standard Ethernet MAC
+                        memcpy(mac, RTA_DATA(rta), 6);
+                        has_mac = 1;
+                    }
                 }
-                break;
-            }
+            break;
             case IFLA_STATS64:{
-                memcpy(&stats, RTA_DATA(rta), sizeof(stats));
-                has_stats = 1;
-                break; // Found our statistics payload
-            }
+                    memcpy(&stats, RTA_DATA(rta), sizeof(stats));
+                        has_stats = 1;
+                }
+            break; // Found our statistics payload
         }
         
         // Advance to the next attribute (handles internal alignment padding)
