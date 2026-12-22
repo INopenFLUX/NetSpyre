@@ -68,3 +68,34 @@ sudo ./netspyre neigh
 - Current CLI commands are strict and positional: one command argument is required.
 - This project is focused on inspection/query behavior (not configuration changes).
 - Spelling in some function names (for example `recieve_*`) follows current source as-is.
+
+## Output
+
+The following screenshots demonstrate the NetSpyre commands and their parsed kernel networking information.
+
+<table>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Network Interfaces</strong><br>
+      <code>sudo ./netspyre link</code><br><br>
+      <img src="Output/link.png" alt="NetSpyre link command output" width="720">
+    </td>
+    <td align="center" valign="top">
+      <strong>IP Addresses</strong><br>
+      <code>sudo ./netspyre addr</code><br><br>
+      <img src="Output/addr.png" alt="NetSpyre addr command output" width="720">
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <strong>Routing Table</strong><br>
+      <code>sudo ./netspyre route</code><br><br>
+      <img src="Output/route.png" alt="NetSpyre route command output" width="720">
+    </td>
+    <td align="center" valign="top">
+      <strong>Neighbor Table</strong><br>
+      <code>sudo ./netspyre neigh</code><br><br>
+      <img src="Output/neigh.png" alt="NetSpyre neigh command output" width="720">
+    </td>
+  </tr>
+</table>
