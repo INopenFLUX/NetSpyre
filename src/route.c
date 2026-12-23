@@ -90,7 +90,7 @@ void print_route_info_helper(struct nlmsghdr *nlh){
     if (rtm->rtm_dst_len == 0) {
         printf("\033[1;33m[Route] Destination: default\033[0m\n");
     } else {
-        printf("\033[1;33m[Route] Destination: %s/%d\033[0m\n", dest, rtm->rtm_dst_len);
+        printf("\033[1;33m[Route] Destination: %s\033[0m\n", dest);
     }
 
     printf("    Family:     %s\n", (rtm->rtm_family == AF_INET) ? "IPv4 (INET)" : "IPv6 (INET6)");
