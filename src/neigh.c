@@ -101,7 +101,7 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
     }
 
     // 5. Print the formatted neighbor details
-    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", ipv4);
+    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", (nd_msg->ndm_family == AF_INET) ? ipv4 : ipv6);
     printf("    Interface:  %s\n", ifname);
     printf("    MAC Addr:   %s\n", (strlen(hw_addr) == 0) ? "None" : hw_addr);
     printf("    State:      %s\n", cache_state);
