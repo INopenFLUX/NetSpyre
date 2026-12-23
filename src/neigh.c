@@ -58,7 +58,8 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
     struct ndmsg *nd_msg = (struct ndmsg *)NLMSG_DATA(nlh);
     struct rtattr *rta = NDA_RTA(nd_msg);
 
-    char ip[INET6_ADDRSTRLEN] = "none";
+    char ipv4[INET_ADDRSTRLEN] = "none";
+    char ipv6[INET6_ADDRSTRLEN] = "none";
     char hw_addr[18] = "";
     char ifname[IFNAMSIZ] = "unknown";
     
@@ -81,9 +82,9 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
         switch(rta->rta_type){  
             case NDA_DST:
                 if(nd_msg->ndm_family == AF_INET){
-                    inet_ntop(AF_INET, RTA_DATA(rta), ip, sizeof(ip));
+                    inet_ntop(AF_INET, RTA_DATA(rta), ipv4, sizeof(ipv4));
                 }else if(nd_msg->ndm_family == AF_INET6){
-                    inet_ntop(AF_INET6, RTA_DATA(rta), ip, sizeof(ip));
+                    inet_ntop(AF_INET6, RTA_DATA(rta), ipv6, sizeof(ipv6));
                 }
                 break;
             case NDA_LLADDR:
@@ -100,7 +101,7 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
     }
 
     // 5. Print the formatted neighbor details
-    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", ip);
+    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", (nd_msg->ndm_family == AF_INET) ? ipv4 : ipv6);
     printf("    Interface:  %s\n", ifname);
     printf("    MAC Addr:   %s\n", (strlen(hw_addr) == 0) ? "None" : hw_addr);
     printf("    State:      %s\n", state_str);
