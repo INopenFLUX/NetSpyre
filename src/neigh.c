@@ -4,7 +4,6 @@
 #include <sys/socket.h>
 #include <linux/rtnetlink.h> // Essential for Netlink & RTNETLINK structures
 #include <string.h>
-#include <stdint.h>
 #include "../include/netlink.h"
 #include "../include/neigh.h"
 #include <net/if.h>
