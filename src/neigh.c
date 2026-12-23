@@ -104,6 +104,6 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
     printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", ipv4);
     printf("    Interface:  %s\n", ifname);
     printf("    MAC Addr:   %s\n", (strlen(hw_addr) == 0) ? "None" : hw_addr);
-    printf("    State:      %s\n", state_str);
+    printf("    State:      %s\n", cache_state);
     printf("\033[1;30m-----------------------------------------------------\033[0m\n");
 }
