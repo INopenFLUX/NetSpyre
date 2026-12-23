@@ -67,15 +67,15 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
 
     if_indextoname(nd_msg->ndm_ifindex, ifname);
 
-    const char *state_str = "UNKNOWN";
-    if (nd_msg->ndm_state & NUD_REACHABLE) state_str = "\033[1;32mREACHABLE\033[0m";
-    else if (nd_msg->ndm_state & NUD_STALE) state_str = "\033[1;33mSTALE\033[0m";
-    else if (nd_msg->ndm_state & NUD_DELAY) state_str = "\033[1;33mDELAY\033[0m";
-    else if (nd_msg->ndm_state & NUD_PROBE) state_str = "\033[1;33mPROBE\033[0m";
-    else if (nd_msg->ndm_state & NUD_FAILED) state_str = "\033[1;31mFAILED\033[0m";
-    else if (nd_msg->ndm_state & NUD_NOARP) state_str = "\033[1;30mNOARP\033[0m";
-    else if (nd_msg->ndm_state & NUD_PERMANENT) state_str = "\033[1;35mPERMANENT\033[0m";
-    else if (nd_msg->ndm_state & NUD_INCOMPLETE) state_str = "\033[1;31mINCOMPLETE\033[0m";
+    const char *cache_state = "UNKNOWN";
+    if (nd_msg->ndm_state & NUD_REACHABLE) cache_state = "\033[1;32mREACHABLE\033[0m";
+    else if (nd_msg->ndm_state & NUD_STALE) cache_state = "\033[1;33mSTALE\033[0m";
+    else if (nd_msg->ndm_state & NUD_DELAY) cache_state = "\033[1;33mDELAY\033[0m";
+    else if (nd_msg->ndm_state & NUD_PROBE) cache_state = "\033[1;33mPROBE\033[0m";
+    else if (nd_msg->ndm_state & NUD_FAILED) cache_state = "\033[1;31mFAILED\033[0m";
+    else if (nd_msg->ndm_state & NUD_NOARP) cache_state = "\033[1;30mNOARP\033[0m";
+    else if (nd_msg->ndm_state & NUD_PERMANENT) cache_state = "\033[1;35mPERMANENT\033[0m";
+    else if (nd_msg->ndm_state & NUD_INCOMPLETE) cache_state = "\033[1;31mINCOMPLETE\033[0m";
 
 
     while(RTA_OK(rta, rta_len)){
@@ -101,7 +101,7 @@ void print_neigh_info_helper(struct nlmsghdr *nlh){
     }
 
     // 5. Print the formatted neighbor details
-    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", (nd_msg->ndm_family == AF_INET) ? ipv4 : ipv6);
+    printf("\033[1;34m[Neighbor] IP:      %s\033[0m\n", ipv4);
     printf("    Interface:  %s\n", ifname);
     printf("    MAC Addr:   %s\n", (strlen(hw_addr) == 0) ? "None" : hw_addr);
     printf("    State:      %s\n", state_str);
