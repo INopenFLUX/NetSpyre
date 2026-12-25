@@ -47,6 +47,7 @@ int netlink_send_helper(int sock_fd, uint16_t msg_type, uint16_t flags,
 
     // 7. Clean up memory
     free(nlh);
+    nlh = NULL;
 
     if (sent_bytes < 0) {
         perror("Netlink sendto failed");
